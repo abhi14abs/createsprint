@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreateSprint - IT Development & Training Solutions</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        header.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .brand-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient);
+            color: white;
+            padding: 180px 2rem 120px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            from { transform: translateY(0); }
+            to { transform: translateY(-100px); }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+            animation: fadeInUp 1s;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            animation: fadeInUp 1.3s;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1.6s;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Stats Section */
+        .stats {
+            background: var(--dark);
+            color: white;
+            padding: 60px 2rem;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-weight: 900;
+        }
+
+        .stat-item p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 100px 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: #64748b;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            border-color: var(--primary);
+        }
+
+        .product-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .product-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .product-card p {
+            color: #64748b;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .product-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-features li {
+            padding: 0.5rem 0;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .product-features li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .learn-more {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s;
+        }
+
+        .learn-more:hover {
+            gap: 1rem;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        /* Training Section */
+        .training-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .training-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .training-card:hover {
+            transform: scale(1.05);
+        }
+
+        .training-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .training-details {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .training-details p {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .about-text p {
+            color: #64748b;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            background: var(--gradient);
+            height: 400px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Technologies */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .tech-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .tech-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .tech-item .tech-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact Form */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            background: var(--gradient);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+                padding: 2rem;
+                gap: 1.5rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <nav>
+            <div class="logo-container">
+                <div class="logo">CS</div>
+                <div class="brand-name">CreateSprint</div>
+            </div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('products')">Products</a></li>
+                <li><a href="#" onclick="showPage('services')">Services</a></li>
+                <li><a href="#" onclick="showPage('training')">Training</a></li>
+                <li><a href="#" onclick="showPage('about')">About</a></li>
+                <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Transform Your Business with Technology</h1>
+                <p>Leading IT Development & Training Solutions Provider</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" onclick="showPage('products')">Explore Products</button>
+                    <button class="btn btn-secondary" onclick="showPage('contact')">Get Started</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <h3>100+</h3>
+                    <p>Projects Delivered</p>
+                </div>
+                <div class="stat-item">
+                    <h3>50+</h3>
+                    <p>Happy Clients</p>
+                </div>
+                <div class="stat-item">
+                    <h3>25+</h3>
+                    <p>Team Members</p>
+                </div>
+                <div class="stat-item">
+                    <h3>10+</h3>
+                    <p>Years Experience</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Our Featured Products</h2>
+                <p class="section-subtitle">Enterprise-grade solutions designed to streamline your business operations</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon">👥</div>
+                    <h3>HRMS</h3>
+                    <p>Comprehensive Human Resource Management System for modern workplaces</p>
+                    <ul class="product-features">
+                        <li>Employee Management</li>
+                        <li>Payroll Processing</li>
+                        <li>Leave Management</li>
+                    </ul>
+                    <a href="#" class="learn-more" onclick="showPage('products')">Learn More →</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🏥</div>
+                    <h3>Hospital Management</h3>
+                    <p>Complete healthcare management solution for hospitals and clinics</p>
+                    <ul class="product-features">
+                        <li>Patient Records</li>
+                        <li>Appointment Scheduling</li>
+                        <li>Billing System</li>
+                    </ul>
+                    <a href="#" class="learn-more" onclick="showPage('products')">Learn More →</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🛒</div>
+                    <h3>E-Commerce Platform</h3>
+                    <p>Powerful online store solution with advanced features</p>
+                    <ul class="product-features">
+                        <li>Multi-vendor Support</li>
+                        <li>Payment Integration</li>
+                        <li>Inventory Management</li>
+                    </ul>
+                    <a href="#" class="learn-more" onclick="showPage('products')">Learn More →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="background: var(--light);">
+            <div class="section-header">
+                <h2 class="section-title">Why Choose CreateSprint?</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🚀</div>
+                    <h3>Fast Delivery</h3>
+                    <p>Agile development methodology ensures rapid deployment</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💎</div>
+                    <h3>Quality Code</h3>
+                    <p>Clean, maintainable, and scalable code architecture</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔒</div>
+                    <h3>Secure Solutions</h3>
+                    <p>Enterprise-grade security in all our applications</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💰</div>
+                    <h3>Cost-Effective</h3>
+                    <p>Competitive pricing with transparent estimates</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Products Page -->
+    <div id="products" class="page">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Our Products</h1>
+                <p>Enterprise Solutions for Every Industry</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon">👥</div>
+                    <h3>HRMS - Human Resource Management</h3>
+                    <p>Complete HR solution with employee lifecycle management, payroll, attendance tracking, and performance evaluation systems.</p>
+                    <ul class="product-features">
+                        <li>Employee Onboarding & Offboarding</li>
+                        <li>Automated Payroll Processing</li>
+                        <li>Leave & Attendance Management</li>
+                        <li>Performance Appraisal System</li>
+                        <li>Document Management</li>
+                        <li>Employee Self-Service Portal</li>
+                    </ul>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">🏥</div>
+                    <h3>Hospital Management System</h3>
+                    <p>Integrated healthcare management platform for hospitals, clinics, and medical centers with patient care optimization.</p>
+                    <ul class="product-features">
+                        <li>Patient Registration & Records</li>
+                        <li>Appointment Scheduling</li>
+                        <li>OPD & IPD Management</li>
+                        <li>Laboratory & Pharmacy Integration</li>
+                        <li>Billing & Insurance Claims</li>
+                        <li>Doctor & Staff Management</li>
+                    </ul>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">🛒</div>
+                    <h3>E-Commerce Platform</h3>
+                    <p>Feature-rich online shopping platform with multi-vendor support, advanced analytics, and seamless payment integration.</p>
+                    <ul class="product-features">
+                        <li>Multi-Vendor Marketplace</li>
+                        <li>Product Catalog Management</li>
+                        <li>Shopping Cart & Checkout</li>
+                        <li>Payment Gateway Integration</li>
+                        <li>Order & Inventory Management</li>
+                        <li>Customer Analytics & Reports</li>
+                    </ul>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">🔬</div>
+                    <h3>Laboratory Management System</h3>
+                    <p>Streamline laboratory operations with sample tracking, test management, and automated report generation.</p>
+                    <ul class="product-features">
+                        <li>Sample Registration & Tracking</li>
+                        <li>Test Management & Workflow</li>
+                        <li>Quality Control & Compliance</li>
+                        <li>Automated Report Generation</li>
+                        <li>Equipment & Reagent Management</li>
+                        <li>Digital Signatures & Approvals</li>
+                    </ul>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">📊</div>
+                    <h3>Custom Dashboards</h3>
+                    <p>Data visualization and business intelligence dashboards tailored to your specific business needs and KPIs.</p>
+                    <ul class="product-features">
+                        <li>Real-time Data Analytics</li>
+                        <li>Interactive Charts & Graphs</li>
+                        <li>Custom KPI Tracking</li>
+                        <li>Multi-source Data Integration</li>
+                        <li>Role-based Access Control</li>
+                        <li>Export & Reporting Features</li>
+                    </ul>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">🌐</div>
+                    <h3>MLM Application</h3>
+                    <p>Multi-Level Marketing platform with genealogy tracking, commission calculation, and distributor management.</p>
+                    <ul class="product-features">
+                        <li>Binary/Matrix/Unilevel Plans</li>
+                        <li>Genealogy Tree Visualization</li>
+                        <li>Commission Calculation Engine</li>
+                        <li>E-wallet & Payout Management</li>
+                        <li>Product & Inventory System</li>
+                        <li>Distributor Portal & Mobile App</li>
+                    </ul>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">🎓</div>
+                    <h3>Learning Management System (LMS)</h3>
+                    <p>Comprehensive e-learning platform for creating, delivering, and tracking educational courses and training programs.</p>
+                    <ul class="product-features">
+                        <li>Course Creation & Management</li>
+                        <li>Video & Content Delivery</li>
+                        <li>Assessment & Quizzes</li>
+                        <li>Progress Tracking & Certifications</li>
+                        <li>Discussion Forums</li>
+                        <li>Mobile Learning Support</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Services Page -->
+    <div id="services" class="page">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Our Services</h1>
+                <p>End-to-End IT Solutions for Your Business</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">What We Offer</h2>
+                <p class="section-subtitle">Comprehensive IT services to drive your digital transformation</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">💻</div>
+                    <h3>Custom Software Development</h3>
+                    <p>Tailored applications built to solve your specific business challenges</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📱</div>
+                    <h3>Mobile App Development</h3>
+                    <p>Native and cross-platform mobile applications for iOS and Android</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">☁️</div>
+                    <h3>Cloud Solutions</h3>
+                    <p>Cloud migration, deployment, and management services</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>IT Consulting</h3>
+                    <p>Strategic technology guidance to optimize your business processes</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔄</div>
+                    <h3>System Integration</h3>
+                    <p>Seamlessly connect your existing systems with new solutions</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🛡️</div>
+                    <h3>Cybersecurity</h3>
+                    <p>Protect your digital assets with comprehensive security solutions</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="background: var(--light);">
+            <div class="section-header">
+                <h2 class="section-title">Our Technology Stack</h2>
+                <p class="section-subtitle">We work with cutting-edge technologies to deliver exceptional solutions</p>
+            </div>
+            
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <div class="tech-icon">⚛️</div>
+                    <h4>React</h4>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🅰️</div>
+                    <h4>Angular</h4>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🔷</div>
+                    <h4>Node.js</h4>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🐍</div>
+                    <h4>Python</h4>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">☕</div>
+                    <h4>Java</h4>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">📄</div>
+                    <h4>PHP</h4>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🗃️</div>
+                    <h4>MySQL</h4>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🍃</div>
+                    <h4>MongoDB</h4>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">⚡</div>
+                    <h4>AWS</h4>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🔵</div>
+                    <h4>Azure</h4>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Training Page -->
+    <div id="training" class="page">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Training Programs</h1>
+                <p>Upskill Your Team with Industry-Relevant Training</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Our Training Courses</h2>
+                <p class="section-subtitle">Comprehensive training programs designed for professionals at all levels</p>
+            </div>
+            
+            <div class="training-grid">
+                <div class="training-card">
+                    <h3>Full Stack Development</h3>
+                    <p>Master front-end and back-end technologies to become a complete web developer</p>
+                    <div class="training-details">
+                        <p><span>Duration:</span> <span>12 Weeks</span></p>
+                        <p><span>Level:</span> <span>Beginner to Advanced</span></p>
+                        <p><span>Format:</span> <span>Online/Classroom</span></p>
+                    </div>
+                </div>
+                
+                <div class="training-card">
+                    <h3>Mobile App Development</h3>
+                    <p>Learn to build native and cross-platform mobile applications</p>
+                    <div class="training-details">
+                        <p><span>Duration:</span> <span>10 Weeks</span></p>
+                        <p><span>Level:</span> <span>Intermediate</span></p>
+                        <p><span>Format:</span> <span>Online/Classroom</span></p>
+                    </div>
+                </div>
+                
+                <div class="training-card">
+                    <h3>Cloud Computing & DevOps</h3>
+                    <p>Master cloud platforms and DevOps practices for modern software delivery</p>
+                    <div class="training-details">
+                        <p><span>Duration:</span> <span>8 Weeks</span></p>
+                        <p><span>Level:</span> <span>Intermediate</span></p>
+                        <p><span>Format:</span> <span>Online</span></p>
+                    </div>
+                </div>
+                
+                <div class="training-card">
+                    <h3>Data Science & Analytics</h3>
+                    <p>Learn data analysis, visualization, and machine learning techniques</p>
+                    <div class="training-details">
+                        <p><span>Duration:</span> <span>14 Weeks</span></p>
+                        <p><span>Level:</span> <span>Intermediate to Advanced</span></p>
+                        <p><span>Format:</span> <span>Online/Classroom</span></p>
+                    </div>
+                </div>
+                
+                <div class="training-card">
+                    <h3>Cybersecurity Fundamentals</h3>
+                    <p>Understand security principles and protect systems from threats</p>
+                    <div class="training-details">
+                        <p><span>Duration:</span> <span>6 Weeks</span></p>
+                        <p><span>Level:</span> <span>Beginner</span></p>
+                        <p><span>Format:</span> <span>Online</span></p>
+                    </div>
+                </div>
+                
+                <div class="training-card">
+                    <h3>UI/UX Design</h3>
+                    <p>Create intuitive and engaging user interfaces and experiences</p>
+                    <div class="training-details">
+                        <p><span>Duration:</span> <span>8 Weeks</span></p>
+                        <p><span>Level:</span> <span>Beginner to Intermediate</span></p>
+                        <p><span>Format:</span> <span>Online/Classroom</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="background: var(--light);">
+            <div class="section-header">
+                <h2 class="section-title">Corporate Training</h2>
+                <p class="section-subtitle">Customized training solutions for your organization</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🎯</div>
+                    <h3>Customized Curriculum</h3>
+                    <p>Training programs tailored to your specific business needs and technology stack</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">👥</div>
+                    <h3>Team Training</h3>
+                    <p>Group training sessions for your entire development team</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏢</div>
+                    <h3>On-site Training</h3>
+                    <p>Our trainers come to your location for hands-on sessions</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📈</div>
+                    <h3>Skill Assessment</h3>
+                    <p>Evaluate your team's current skills and identify areas for improvement</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>About CreateSprint</h1>
+                <p>Driving Digital Transformation Since 2013</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Our Story</h2>
+                    <p>Founded in 2013, CreateSprint has been at the forefront of digital innovation, helping businesses transform their operations through cutting-edge technology solutions. Our journey began with a simple mission: to make technology accessible and beneficial for organizations of all sizes.</p>
+                    <p>Over the years, we've grown from a small team of passionate developers to a full-service IT company with expertise spanning software development, mobile applications, cloud solutions, and comprehensive training programs.</p>
+                    <p>Our commitment to quality, innovation, and client success has earned us the trust of over 200 businesses across various industries.</p>
+                    <button class="btn btn-primary" onclick="showPage('contact')">Get In Touch</button>
+                </div>
+                <div class="about-image">
+                    🚀
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="background: var(--light);">
+            <div class="section-header">
+                <h2 class="section-title">Our Values</h2>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🎯</div>
+                    <h3>Excellence</h3>
+                    <p>We strive for excellence in every project, delivering solutions that exceed expectations</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🤝</div>
+                    <h3>Collaboration</h3>
+                    <p>We work closely with our clients as partners in their digital transformation journey</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💡</div>
+                    <h3>Innovation</h3>
+                    <p>We stay ahead of technology trends to provide cutting-edge solutions</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔒</div>
+                    <h3>Integrity</h3>
+                    <p>We maintain transparency and honesty in all our business dealings</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Our Team</h2>
+                <p class="section-subtitle">Meet the experts behind CreateSprint's success</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">👨‍💼</div>
+                    <h3>Development Team</h3>
+                    <p>Our skilled developers bring years of experience across various technologies and industries</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">👩‍🏫</div>
+                    <h3>Training Team</h3>
+                    <p>Industry experts with practical experience who are passionate about knowledge sharing</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">👨‍💻</div>
+                    <h3>Consulting Team</h3>
+                    <p>Strategic thinkers who help clients align technology with business objectives</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">👩‍🔧</div>
+                    <h3>Support Team</h3>
+                    <p>Dedicated professionals ensuring our solutions run smoothly for our clients</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Contact Us</h1>
+                <p>Let's Discuss Your Next Project</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📍</div>
+                        <div>
+                            <h4>Address</h4>
+                            <p>123 Tech Park, Innovation Road<br>Bangalore, India 560001</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📞</div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91 81158 16460</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-item-icon">✉️</div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>createsprint71@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-item-icon">🌐</div>
+                        <div>
+                            <h4>Website</h4>
+                            <p>www.createsprint.in</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service">Service Interested In</label>
+                            <select id="service" name="service">
+                                <option value="">Select a service</option>
+                                <option value="custom-software">Custom Software Development</option>
+                                <option value="mobile-app">Mobile App Development</option>
+                                <option value="hrms">HRMS Solution</option>
+                                <option value="hospital">Hospital Management</option>
+                                <option value="ecommerce">E-Commerce Platform</option>
+                                <option value="lms">Learning Management System</option>
+                                <option value="training">Training Programs</option>
+                                <option value="consulting">IT Consulting</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CreateSprint</h3>
+                <p>Leading provider of IT development and training solutions. Transforming businesses through technology innovation.</p>
+                <div class="social-links">
+                    <a href="#"><span>📘</span></a>
+                    <a href="#"><span>🐦</span></a>
+                    <a href="#"><span>📷</span></a>
+                    <a href="#"><span>💼</span></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#" onclick="showPage('home')">Home</a></li>
+                    <li><a href="#" onclick="showPage('products')">Products</a></li>
+                    <li><a href="#" onclick="showPage('services')">Services</a></li>
+                    <li><a href="#" onclick="showPage('training')">Training</a></li>
+                    <li><a href="#" onclick="showPage('about')">About Us</a></li>
+                    <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Products</h3>
+                <ul>
+                    <li><a href="#">HRMS</a></li>
+                    <li><a href="#">Hospital Management</a></li>
+                    <li><a href="#">E-Commerce Platform</a></li>
+                    <li><a href="#">Laboratory Management</a></li>
+                    <li><a href="#">Custom Dashboards</a></li>
+                    <li><a href="#">MLM Application</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul>
+                    <li>📍 123 Tech Park, Bangalore</li>
+                    <li>📞 +91 81158 16460</li>
+                    <li>✉️ createsprint71@gmail.com</li>
+                    <li>🌐 www.createsprint.in</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 CreateSprint. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Page Navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Close mobile menu if open
+            document.getElementById('navLinks').classList.remove('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Contact Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show home page by default
+            showPage('home');
+        });
+    </script>
+</body>
+</html>
